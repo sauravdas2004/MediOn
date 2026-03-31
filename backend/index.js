@@ -20,9 +20,16 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.listen(PORT, async () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  if (process.env.NODE_ENV !== 'production') {
-    await seedDatabase();
-  }
 });
+
+server.on('error', (error) => {
+  console.error('Server startup error:', error);
+});
+
+if (process.env.NODE_ENV !== 'production') {
+  seedDatabase().catch((error) => {
+    console.error('Seed startup error:', error);
+  });
+}
