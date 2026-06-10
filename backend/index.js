@@ -3,7 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './src/routes/auth.js';
 import medicineRoutes from './src/routes/medicines.js';
-import { seedDatabase } from './src/seed/seed.js';
+//import { seedDatabase } from './src/seed/seed.js';
 
 dotenv.config();
 
@@ -28,8 +28,8 @@ server.on('error', (error) => {
   console.error('Server startup error:', error);
 });
 
-if (process.env.NODE_ENV !== 'production') {
+/*if (process.env.NODE_ENV !== 'production') {
   seedDatabase().catch((error) => {
     console.error('Seed startup error:', error);
   });
-}
+}*/
